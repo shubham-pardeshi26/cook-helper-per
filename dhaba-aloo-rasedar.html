@@ -1,7 +1,50 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f3eb"><title>Dhaba-style Aloo Rasedar · The Cooking Shelf</title><style>
 :root{--bg:#f7f3eb;--paper:#fffdf8;--ink:#28271f;--muted:#777366;--accent:#a94f32;--line:#e8e0d3;--green:#52664b}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,sans-serif}.wrap{width:min(780px,calc(100% - 36px));margin:auto}header{padding:22px 0;border-bottom:1px solid var(--line)}a{color:var(--accent);text-decoration:none}.hero{padding:42px 0 24px}.eyebrow{color:var(--accent);font-size:.76rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.hero h1{font:clamp(2.6rem,8vw,4.4rem)/1 Georgia,serif;margin:12px 0}.muted,.sub{color:var(--muted)}.panel,.step,.note{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:19px;margin:14px 0}.note{background:#edf0e8;border:0}.step h3{font:1.3rem Georgia,serif;margin:0 0 8px}.meta{font-size:.88rem;color:var(--green);font-weight:700}.step p{margin:7px 0}.step ul{margin:8px 0;padding-left:20px}.footer{padding:25px 0 45px;color:var(--muted);font-size:.9rem}
-.scaler{border:1px solid #d9c9b5;background:#fffaf1}.scale-controls{display:grid;grid-template-columns:minmax(130px, .7fr) minmax(220px,1.3fr);gap:18px;align-items:end;margin:16px 0}.scale-controls label{display:grid;gap:7px;font-weight:700;font-size:.9rem}.scale-controls select{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink)}.range-label output{font-weight:800;color:var(--accent)}.range-label input{width:100%;accent-color:var(--accent)}.scale-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px 24px;padding:14px 0 0 20px;margin:0;border-top:1px solid var(--line)}.scale-list li{padding-left:2px}.scale-list b{font-weight:700}.scaler .micro{margin-top:8px}@media(max-width:560px){.scale-controls{grid-template-columns:1fr;gap:12px}}</style></head><body><header><div class="wrap"><a href="index.html">← The Cooking Shelf</a></div></header><main class="wrap"><section class="hero"><div class="eyebrow">Vegetarian · Curry</div><h1>Dhaba-style Aloo Rasedar</h1><p class="sub">A potato curry with a tangy onion-tomato gravy and a little curd for body. Reconstructed from our earlier discussion; the broad ingredient list is preserved, but a few quantities and exact cooking details were not recorded.</p></section><section class="card scaler" id="recipe-scaler"><div class="eyebrow">Make the quantity yours</div><h2>Scale this recipe</h2><p class="micro">Choose how many people you're cooking for, or adjust the main ingredient directly. All ingredient quantities below update together.</p><div class="scale-controls"><label>Servings<select id="servings"><option value="3" selected>Base batch</option><option value="1">1 person</option><option value="2">2 people</option><option value="3">3 people</option><option value="4">4 people</option><option value="6">6 people</option></select></label><label class="range-label"><span>Main ingredient amount</span><output id="main-amount">425 g potatoes</output><input id="main-range" type="range" min="150" max="1500" step="25" value="425"></label></div><ul class="scale-list" id="scaled-ingredients"><li><b>Potatoes:</b> <span>425 g (about 3 medium)</span></li><li><b>Onion:</b> <span>1 </span></li><li><b>Tomatoes:</b> <span>2 </span></li><li><b>Ginger-garlic paste (suggested baseline):</b> <span>1 tsp</span></li><li><b>Whisked curd:</b> <span>0.25 cup</span></li><li><b>Oil:</b> <span>2.5 tbsp</span></li><li><b>Water:</b> <span>1 as needed; adjust gravy</span></li></ul><p class="micro muted"><b>Cooking note:</b> Use the live quantities above whenever a numbered step mentions an ingredient amount. Heat, order and timing are starting points; larger batches may need extra time, and brown meat/vegetables in batches if the pan gets crowded.</p><p class="micro muted" id="scale-note">Base recipe: 425 g potatoes. Servings are estimates; appetite and side dishes change portions.</p></section>
+.scaler{border:1px solid #d9c9b5;background:#fffaf1}.scale-controls{display:grid;grid-template-columns:minmax(130px, .7fr) minmax(220px,1.3fr);gap:18px;align-items:end;margin:16px 0}.scale-controls label{display:grid;gap:7px;font-weight:700;font-size:.9rem}.scale-controls select{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink)}.range-label output{font-weight:800;color:var(--accent)}.range-label input{width:100%;accent-color:var(--accent)}.scale-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px 24px;padding:14px 0 0 20px;margin:0;border-top:1px solid var(--line)}.scale-list li{padding-left:2px}.scale-list b{font-weight:700}.scaler .micro{margin-top:8px}@media(max-width:560px){.scale-controls{grid-template-columns:1fr;gap:12px}}
+/* Consistent, responsive recipe quantity calculator */
+#recipe-scaler, .scaler{
+  display:block!important; width:100%; min-width:0; overflow:visible;
+  padding:clamp(18px,3vw,26px); margin:22px 0;
+  border:1px solid #d9c9b5; border-radius:18px;
+  background:#fffaf1; box-shadow:0 8px 24px rgba(70,48,28,.06);
+}
+#recipe-scaler h2{margin:6px 0 8px}
+#recipe-scaler .scale-controls{
+  display:flex!important; flex-direction:column!important; align-items:stretch!important;
+  gap:16px!important; width:100%; min-width:0; margin:18px 0;
+}
+#recipe-scaler .scale-controls label{
+  display:flex!important; flex-direction:column!important; align-items:stretch!important;
+  gap:8px!important; width:100%; min-width:0; font-weight:700;
+}
+#recipe-scaler #servings{
+  display:block; width:100%; min-width:0; min-height:46px; padding:10px 12px;
+  font:inherit; border:1px solid #d8cbbb; border-radius:10px;
+  background:#fff; color:var(--ink);
+}
+#recipe-scaler .range-label output{
+  display:block; font-size:1.1rem; font-weight:800; color:var(--accent);
+}
+#recipe-scaler input[type="range"]{
+  display:block!important; appearance:auto; -webkit-appearance:slider-horizontal;
+  width:100%!important; max-width:100%; min-width:0; height:34px;
+  margin:2px 0 0; padding:0; accent-color:var(--accent); cursor:pointer;
+  background:transparent; opacity:1; visibility:visible;
+}
+#recipe-scaler .scale-list{
+  display:grid!important; grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:10px 22px!important; width:100%; min-width:0; padding:16px 0 0 20px;
+  margin:0; border-top:1px solid var(--line);
+}
+#recipe-scaler .scale-list li{min-width:0; overflow-wrap:anywhere; padding-left:2px}
+#recipe-scaler .micro{margin-top:10px}
+@media(max-width:560px){
+  #recipe-scaler{padding:17px}
+  #recipe-scaler .scale-list{grid-template-columns:minmax(0,1fr)!important;gap:8px!important}
+}
+
+</style></head><body><header><div class="wrap"><a href="index.html">← The Cooking Shelf</a></div></header><main class="wrap"><section class="hero"><div class="eyebrow">Vegetarian · Curry</div><h1>Dhaba-style Aloo Rasedar</h1><p class="sub">A potato curry with a tangy onion-tomato gravy and a little curd for body. Reconstructed from our earlier discussion; the broad ingredient list is preserved, but a few quantities and exact cooking details were not recorded.</p></section><section class="scaler" id="recipe-scaler"><div class="eyebrow">Make the quantity yours</div><h2>Scale this recipe</h2><p class="micro">Choose how many people you're cooking for, or adjust the main ingredient directly. All ingredient quantities below update together.</p><div class="scale-controls"><label>Servings<select id="servings"><option value="3" selected>Base batch</option><option value="1">1 person</option><option value="2">2 people</option><option value="3">3 people</option><option value="4">4 people</option><option value="6">6 people</option></select></label><label class="range-label"><span>Main ingredient amount</span><output id="main-amount">425 g potatoes</output><input id="main-range" type="range" min="150" max="1500" step="25" value="425"></label></div><ul class="scale-list" id="scaled-ingredients"><li><b>Potatoes:</b> <span>425 g (about 3 medium)</span></li><li><b>Onion:</b> <span>1 </span></li><li><b>Tomatoes:</b> <span>2 </span></li><li><b>Ginger-garlic paste (suggested baseline):</b> <span>1 tsp</span></li><li><b>Whisked curd:</b> <span>0.25 cup</span></li><li><b>Oil:</b> <span>2.5 tbsp</span></li><li><b>Water:</b> <span>1 as needed; adjust gravy</span></li></ul><p class="micro muted"><b>Cooking note:</b> Use the live quantities above whenever a numbered step mentions an ingredient amount. Heat, order and timing are starting points; larger batches may need extra time, and brown meat/vegetables in batches if the pan gets crowded.</p><p class="micro muted" id="scale-note">Base recipe: 425 g potatoes. Servings are estimates; appetite and side dishes change portions.</p></section>
 <div class="panel"><b>Ingredients from the earlier notes</b><ul><li>Potatoes: 3 medium (about 400–450 g)</li><li>Onion: 1 (quantity was discussed as a base ingredient)</li><li>Tomatoes: 2</li><li>Ginger-garlic paste: quantity not preserved; start with about 1 tsp if you want a practical baseline</li><li>Whisked curd: ¼ cup</li><li>Oil: 2–3 tbsp</li><li>Dry spices and salt: use your preferred curry seasoning; exact amounts were not retained.</li><li>Water: add gradually to reach your preferred gravy consistency; exact amount wasn't recorded.</li></ul></div>
 <div class="note"><b>Recipe status:</b> Reconstructed from an earlier recipe discussion, not confirmed as a completed cooking session. The 1 tsp ginger-garlic suggestion is a practical starting point, not a remembered measurement.</div>
 <section class="step"><h3>1 · Prep the potatoes</h3><div class="meta">5–8 MIN · BEFORE COOKING</div><p>Peel and cut 3 medium potatoes into even bite-size chunks. Rinse and drain. Keep the onion and tomatoes chopped, and whisk the curd until smooth.</p><p><b>Look for:</b> potato pieces are similar in size so they cook evenly.</p></section>
